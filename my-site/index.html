@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>八数码 · 在线求解器</title>
+<meta name="description" content="3×3 / 4×4 滑块拼图：手动游玩，或让 A* 搜索算出最短步数并动画回放。" />
+<meta name="theme-color" content="#080b14" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Segoe UI,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E8%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <a class="brand" href="index.html">
+      <span class="mark">8</span>
+      <span>八数码 · 在线求解器</span>
+    </a>
+    <button id="themeBtn" class="btn small" type="button">浅色</button>
+  </header>
+
+  <section class="hero">
+    <h1>滑动拼图，<span class="grad">最优解一步不差</span></h1>
+    <p>点击空格旁的方块、或直接用方向键，把 1–8 摆回原位；也可以点<span class="nw">「自动求解」</span>，看 A* 算出的最短路径动画回放。</p>
+  </section>
+
+  <main class="layout">
+
+    <section class="card board-card">
+      <div class="board-stats">
+        <div class="stat"><span>步数</span><b id="moves">0</b></div>
+        <div class="stat"><span>用时</span><b id="timer">00:00</b></div>
+        <div class="stat"><span>状态</span><b id="stateTag" class="state-tag">进行中</b></div>
+      </div>
+
+      <div id="board" class="board" role="grid" aria-label="八数码棋盘"></div>
+
+      <p class="hint">空格只能和上下左右的方块交换 · 方向键 = 移动空格</p>
+    </section>
+
+    <aside class="panel">
+      <div class="card">
+        <h2>棋盘</h2>
+        <div class="seg" id="sizeGroup">
+          <button type="button" data-size="3" class="active">3 × 3</button>
+          <button type="button" data-size="4">4 × 4</button>
+        </div>
+        <div class="row">
+          <button type="button" id="shuffleBtn" class="btn primary">打乱</button>
+          <button type="button" id="resetBtn" class="btn">重置</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>求解</h2>
+        <button type="button" id="solveBtn" class="btn primary block">自动求解（A*）</button>
+        <p id="solveStatus" class="status">先把局面打乱，再点求解。</p>
+
+        <div class="player">
+          <button type="button" id="prevBtn" class="btn icon" aria-label="上一步">◀</button>
+          <button type="button" id="playBtn" class="btn" disabled>播放</button>
+          <button type="button" id="nextBtn" class="btn icon" aria-label="下一步">▶</button>
+        </div>
+
+        <div class="speed-row">
+          <label for="speed">回放速度</label>
+          <input id="speed" type="range" min="1" max="5" value="3" />
+          <span id="stepLabel" class="mono">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>局面信息</h2>
+        <dl class="kv">
+          <dt>曼哈顿距离 h(n)</dt><dd id="h">0</dd>
+          <dt>逆序数</dt><dd id="inv">0</dd>
+          <dt>可解性</dt><dd id="solvable">可解</dd>
+          <dt>最佳记录</dt><dd id="best">—</dd>
+        </dl>
+      </div>
+    </aside>
+
+  </main>
+
+  <section class="notes">
+    <div class="card note">
+      <h3>怎么玩</h3>
+      <p>把 1–8 按顺序排进格子，空格留在右下角。每次只能把和空格相邻的方块推过去，步数越少越好。</p>
+    </div>
+    <div class="card note">
+      <h3>怎么算的</h3>
+      <p>A* 搜索，启发函数取「曼哈顿距离 + 线性冲突」，保证给出最短解。3×3 里最难的局要走 31 步。</p>
+    </div>
+    <div class="card note">
+      <h3>怎么做的</h3>
+      <p>纯 HTML / CSS / JavaScript，没有框架、没有依赖、不用联网。四个文件就是一个网站。</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 · 我自己的网站</span>
+    <span class="mono">index.html · styles.css · app.js · puzzle.js</span>
+  </footer>
+
+</div>
+
+<script src="puzzle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
